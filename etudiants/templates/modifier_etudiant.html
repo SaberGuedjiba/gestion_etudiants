@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Modifier Étudiant{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">✏️ Modifier un Étudiant</h1>
+
+<form method="post" class="bg-white p-6 rounded-lg shadow w-1/2 mx-auto">
+    {% csrf_token %}
+    <div class="mb-4">
+        <label class="block">Nom :</label>
+        <input type="text" name="nom" value="{{ etudiant.1 }}" class="w-full p-2 border rounded">
+    </div>
+    <div class="mb-4">
+        <label class="block">Prénom :</label>
+        <input type="text" name="prenom" value="{{ etudiant.2 }}" class="w-full p-2 border rounded">
+    </div>
+    <div class="mb-4">
+        <label class="block">Email :</label>
+        <input type="email" name="email" value="{{ etudiant.3 }}" class="w-full p-2 border rounded">
+    </div>
+    <div class="mb-4">
+        <label class="block">Âge :</label>
+        <input type="number" name="age" value="{{ etudiant.4 }}" class="w-full p-2 border rounded">
+    </div>
+    <div class="mb-4">
+        <label><input type="checkbox" name="inscrit" {% if etudiant.5 %}checked{% endif %}> Inscrit</label>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">💾 Enregistrer</button>
+</form>
+{% endblock %}

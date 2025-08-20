@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestion Étudiants{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4 text-white flex justify-between">
+        <a href="{% url 'home' %}" class="font-bold text-lg">🏫 Gestion Étudiants</a>
+        <div>
+            <a href="{% url 'liste_etudiants' %}" class="px-3 hover:underline">Liste</a>
+            <a href="{% url 'ajouter_etudiant' %}" class="px-3 hover:underline">Ajouter</a>
+        </div>
+    </nav>
+
+    <!-- Notifications -->
+    <div id="notifications" class="fixed top-4 right-4 space-y-2 z-50">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="px-4 py-3 rounded-lg shadow-lg text-white
+                            {% if message.tags == 'success' %} bg-green-500
+                            {% elif message.tags == 'error' %} bg-red-500
+                            {% else %} bg-blue-500 {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="flex-grow container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-4">
+        © 2025 - Gestion Étudiants | Django + Tailwind 🚀
+    </footer>
+
+    <!-- Script pour auto-fermer les notifications -->
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll("#notifications div").forEach(el => {
+                el.style.transition = "opacity 0.5s";
+                el.style.opacity = 0;
+                setTimeout(() => el.remove(), 500);
+            });
+        }, 3000); // disparaît après 3 secondes
+    </script>
+
+</body>
+</html>

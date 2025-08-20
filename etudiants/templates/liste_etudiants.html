@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mx-auto p-6">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">📋 Liste des étudiants</h2>
+
+  <div class="overflow-x-auto shadow rounded-lg">
+    <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+      <thead class="bg-blue-600 text-white">
+        <tr>
+          <th class="p-3 text-left">ID</th>
+          <th class="p-3 text-left">Nom</th>
+          <th class="p-3 text-left">Prénom</th>
+          <th class="p-3 text-left">Email</th>
+          <th class="p-3 text-left">Âge</th>
+          <th class="p-3 text-left">Inscrit</th>
+          <th class="p-3 text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white">
+        {% for etudiant in etudiants %}
+          {% if edit_id == etudiant.0|stringformat:"s" %}
+            <!-- Ligne en mode édition -->
+            <tr class="bg-yellow-50">
+              <form action="{% url 'modifier_etudiant' etudiant.0 %}" method="post">
+                {% csrf_token %}
+                <td class="p-3">{{ etudiant.0 }}</td>
+                <td class="p-3">
+                  <input type="text" name="nom" value="{{ etudiant.1 }}" class="border rounded p-1 w-full">
+                </td>
+                <td class="p-3">
+                  <input type="text" name="prenom" value="{{ etudiant.2 }}" class="border rounded p-1 w-full">
+                </td>
+                <td class="p-3">
+                  <input type="email" name="email" value="{{ etudiant.3 }}" class="border rounded p-1 w-full">
+                </td>
+                <td class="p-3">
+                  <input type="number" name="age" value="{{ etudiant.4 }}" class="border rounded p-1 w-full">
+                </td>
+                <td class="p-3 text-center">
+                  <input type="checkbox" name="inscrit" {% if etudiant.5 %}checked{% endif %}>
+                </td>
+                <td class="p-3 text-center space-x-2">
+                  <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded shadow">
+                    💾 Enregistrer
+                  </button>
+                  <a href="{% url 'liste_etudiants' %}" class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded shadow">
+                    ❌ Annuler
+                  </a>
+                </td>
+              </form>
+            </tr>
+          {% else %}
+            <!-- Ligne normale -->
+            <tr class="hover:bg-gray-50">
+              <td class="p-3">{{ etudiant.0 }}</td>
+              <td class="p-3">{{ etudiant.1 }}</td>
+              <td class="p-3">{{ etudiant.2 }}</td>
+              <td class="p-3">{{ etudiant.3 }}</td>
+              <td class="p-3">{{ etudiant.4 }}</td>
+              <td class="p-3 text-center">
+                {% if etudiant.5 %}
+                  <span class="text-green-600 font-semibold">✅ Oui</span>
+                {% else %}
+                  <span class="text-red-600 font-semibold">❌ Non</span>
+                {% endif %}
+              </td>
+              <td class="p-3 text-center space-x-2">
+                <a href="?edit={{ etudiant.0 }}" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded shadow">✏️ Modifier</a>
+                <a href="{% url 'supprimer_etudiant' etudiant.0 %}" 
+                   class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded shadow"
+                   onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?');">
+                  🗑️ Supprimer
+                </a>
+              </td>
+            </tr>
+          {% endif %}
+        {% empty %}
+          <tr>
+            <td colspan="7" class="p-4 text-center text-gray-500 italic">
+              Aucun étudiant trouvé.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Bouton Ajouter en bas -->
+  <div class="mt-6 flex justify-end">
+    <a href="{% url 'ajouter_etudiant' %}" 
+       class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow flex items-center">
+      ➕ Ajouter un étudiant
+    </a>
+  </div>
+</div>
+
+{% endblock %}
